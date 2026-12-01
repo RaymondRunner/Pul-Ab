@@ -1,75 +1,145 @@
-# React + TypeScript + Vite
+# Pulso Abierto - MOD4
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Descripción
 
-Currently, two official plugins are available:
+Pulso Abierto es una aplicación web desarrollada como parte de la
+Actividad Práctica Integradora de la materia Programación Web.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+La aplicación permite consultar las cotizaciones de Bitcoin, Ethereum
+y Solana, realizar búsquedas, seleccionar monedas de cotización,
+consultar detalles y administrar criptomonedas favoritas.
 
-## React Compiler
+## Tecnologías utilizadas
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- TypeScript
+- Vite
+- Zustand
+- React Router
+- Vitest
+- Testing Library
+- ESLint
+- Git y GitHub
+- Vercel
 
-## Expanding the ESLint configuration
+## Requisitos
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Node.js
+- npm
+- Git
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Instalación
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Clonar el repositorio:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+git clone https://github.com/RaymondRunner/Pul-Ab.git
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Ingresar a la carpeta del proyecto:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+cd Pul-Ab
 ```
+
+Instalar las dependencias:
+
+```bash
+npm install
+```
+
+## Ejecución en desarrollo
+
+```bash
+npm run dev
+```
+
+## Pruebas automatizadas
+
+```bash
+npm run test
+```
+
+## Análisis de código
+
+```bash
+npm run lint
+```
+
+## Generación del build productivo
+
+```bash
+npm run build
+```
+
+Los archivos compilados se generan en el directorio `dist`.
+
+## Comprobación del build productivo
+
+```bash
+npm run preview
+```
+
+## Mejora de mantenibilidad
+
+### Problema identificado
+
+La normalización del término de búsqueda se realizaba repetidamente
+dentro del filtro de criptomonedas en el componente HomePage.
+
+### Modificación realizada
+
+Se extrajo la normalización del término de búsqueda a una constante
+denominada `normalizedSearchTerm`, evitando operaciones repetidas
+y mejorando la legibilidad del código sin modificar su comportamiento.
+
+### Verificación de regresiones
+
+Se ejecutaron las pruebas automatizadas, el análisis de código
+y el build productivo. También se comprobó manualmente el
+funcionamiento del buscador y del filtro de favoritos.
+
+No se detectaron regresiones en las funcionalidades comprobadas.
+
+## Despliegue
+
+La aplicación se encuentra publicada en Vercel.
+
+Configuración del despliegue:
+
+- Framework: Vite.
+- Rama: main.
+- Comando de build: `npm run build`.
+- Directorio de salida: `dist`.
+- Instalación de dependencias: automática.
+
+### Enlaces
+
+- Aplicación publicada: https://pul-ab.vercel.app
+- Repositorio: https://github.com/RaymondRunner/Pul-Ab
+
+## Verificación final
+
+Fecha de verificación: 1 de diciembre de 2026.
+
+| Verificación | Resultado |
+|---|---|
+| Pruebas automatizadas | 8 de 8 superadas |
+| Archivos de pruebas | 3 de 3 superados |
+| ESLint | Sin errores |
+| Build productivo | Generado correctamente |
+| Preview local | Comprobado correctamente |
+| Despliegue en Vercel | Realizado correctamente |
+
+### Comprobaciones funcionales
+
+- [x] Consulta de precios mediante la API.
+- [x] Navegación entre listado y detalles.
+- [x] Acceso y recarga de rutas de detalle.
+- [x] Administración de favoritos.
+- [x] Persistencia de favoritos.
+- [x] Funcionamiento del formulario y su validación.
+- [x] Diseño responsivo en móvil y escritorio.
+
+La versión final fue comprobada tanto en el entorno local
+como en la aplicación publicada en Vercel.
